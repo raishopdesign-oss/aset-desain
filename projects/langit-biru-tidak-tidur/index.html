@@ -11,16 +11,14 @@
 @font-face{font-family:Jakarta;font-weight:800;src:url(/assets/fonts/PlusJakartaSans/PlusJakartaSans-ExtraBold.ttf)}
 @font-face{font-family:Caveat;font-weight:700;src:url(/assets/fonts/Caveat/Caveat-Bold.ttf)}
 
-:root{--ink:#0d1b2a;--cream:#fff7ea;--sun:#ffc83d;--blue:#3da5ff;--red:#ff5a4e;--violet:#9b5cff}
+:root{--ink:#0d1b2a;--sun:#ffc83d}
 html,body{margin:0;background:#000}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Jakarta,sans-serif;color:#fff;background:#0b1230}
 .abs{position:absolute}
 .full{position:absolute;left:0;top:0;width:1080px;height:1920px}
-svg.full{overflow:visible}
 .icon svg{width:100%;height:100%;display:block}
-.cam{transform-origin:0 0;will-change:transform}
 
-/* ---------- latar berlapis ---------- */
+/* latar berlapis (di belakang kanvas 3D) */
 #bgSpace{background:radial-gradient(1100px 1300px at 50% 35%,#1d2a63 0%,#0e1538 55%,#070a1f 100%)}
 #bgDay{--r:0px;--cy:1180px;background:linear-gradient(180deg,#0f5fd8 0%,#2f8cff 38%,#7cc4ff 70%,#cfeaff 100%);-webkit-mask-image:radial-gradient(circle at 540px var(--cy),#000 calc(var(--r) * .55),rgba(0,0,0,0) var(--r));mask-image:radial-gradient(circle at 540px var(--cy),#000 calc(var(--r) * .55),rgba(0,0,0,0) var(--r))}
 #bgNight{background:linear-gradient(180deg,#120d3a 0%,#1b1550 55%,#100b2e 100%);opacity:0}
@@ -31,29 +29,28 @@ svg.full{overflow:visible}
 #b1{--c:#4f3cff;left:-420px;top:-200px}
 #b2{--c:#1fb6ff;left:420px;top:700px}
 #b3{--c:#ff4fa3;left:-300px;top:1200px;opacity:.3}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #grain{position:absolute;inset:0;z-index:30;opacity:.10;mix-blend-mode:overlay;pointer-events:none;background-size:256px 256px}
 #vignette{position:absolute;inset:0;z-index:29;pointer-events:none;background:radial-gradient(130% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,10,.55) 100%)}
 
-/* ---------- teks layar ---------- */
+/* teks & UI di atas dunia 3D */
 #prog{position:absolute;left:0;top:0;height:10px;width:1080px;background:linear-gradient(90deg,#ffc83d,#ff8a3d);transform-origin:0 50%;transform:scaleX(0);z-index:40}
-.hdr{position:absolute;left:80px;right:80px;top:150px;z-index:20;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,30,.35)}
+.hdr{position:absolute;left:80px;right:80px;top:150px;z-index:20;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,30,.45)}
 .hdr span{display:inline-block;opacity:0}
 .hdr em{font-style:normal;color:var(--sun)}
-.note{position:absolute;font-family:Caveat;font-weight:700;font-size:64px;color:#fff;white-space:nowrap;opacity:0;text-shadow:0 4px 18px rgba(0,0,0,.35)}
-.pill{position:absolute;font-weight:800;font-size:40px;padding:16px 30px;border-radius:999px;white-space:nowrap;opacity:0;display:flex;align-items:center;gap:14px;box-shadow:0 16px 40px rgba(0,0,20,.35)}
+.note{position:absolute;font-family:Caveat;font-weight:700;font-size:64px;color:#fff;white-space:nowrap;opacity:0;text-shadow:0 4px 18px rgba(0,0,0,.45);z-index:19}
+.pill{position:absolute;font-weight:800;font-size:40px;padding:16px 30px;border-radius:999px;white-space:nowrap;opacity:0;display:flex;align-items:center;gap:14px;box-shadow:0 16px 40px rgba(0,0,20,.35);z-index:21}
 .pill .icon{width:46px;height:46px}
 
-/* hook */
 #hook .chip{left:50%;top:230px;margin-left:-190px;width:380px;text-align:center;font-family:Archivo;font-size:34px;letter-spacing:6px;color:var(--ink);background:linear-gradient(180deg,#ffd75e,#ffb627);padding:16px 0;border-radius:999px;opacity:0;box-shadow:0 10px 40px rgba(255,190,40,.35)}
 #hook .card{left:80px;right:80px;height:200px;border-radius:48px;display:flex;align-items:center;gap:34px;padding:0 46px;font-weight:800;font-size:64px;letter-spacing:-1px;line-height:1.05;box-sizing:border-box;opacity:0;border:2px solid rgba(255,255,255,.35);box-shadow:0 30px 70px rgba(0,0,30,.45), inset 0 2px 0 rgba(255,255,255,.4)}
 #hook .card .icon{width:96px;height:96px;flex:none;padding:14px;border-radius:30px;background:rgba(255,255,255,.2);box-sizing:border-box}
-#hook .c1{top:1090px;background:linear-gradient(135deg,#3da5ff,#1f5fe0)}
-#hook .c2{top:1320px;background:linear-gradient(135deg,#a476ff,#6a3df0)}
-#hook .timer{left:810px;top:520px;width:170px;height:170px;opacity:0}
+#hook .c1{top:1110px;background:linear-gradient(135deg,#3da5ff,#1f5fe0)}
+#hook .c2{top:1340px;background:linear-gradient(135deg,#a476ff,#6a3df0)}
+#hook .timer{left:820px;top:430px;width:170px;height:170px;opacity:0}
 #hook .timer b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Archivo;font-size:46px;line-height:.9}
 #hook .timer small{font-family:Jakarta;font-weight:800;font-size:20px;letter-spacing:3px;margin-top:6px}
 
-/* kartu sains (layar) */
 .card2{position:absolute;left:80px;width:920px;border-radius:44px;opacity:0;z-index:20;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(240,246,255,.94));color:var(--ink);box-shadow:0 40px 90px rgba(0,10,40,.45);overflow:hidden}
 #waveCard{top:410px;height:380px}
 #waveCard .lab{position:absolute;left:46px;font-weight:800;font-size:40px}
@@ -65,14 +62,10 @@ svg.full{overflow:visible}
 #rayCard .bar b{position:absolute;left:0;right:0;top:-58px;text-align:center;font-family:Archivo;font-size:46px}
 #rayCard .bar i{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-style:normal;font-weight:800;font-size:36px;color:#fff}
 
-/* kamar */
-#cal{left:130px;top:790px;width:220px;height:240px;border-radius:26px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35);overflow:hidden;color:var(--ink);text-align:center;perspective:600px}
-#cal .top{height:62px;background:linear-gradient(180deg,#ff6b5e,#e9443a);color:#fff;font-family:Archivo;font-size:30px;letter-spacing:4px;line-height:62px}
-#cal .pg{position:absolute;left:0;right:0;top:62px;bottom:0;display:flex;align-items:center;justify-content:center;font-family:Archivo;font-size:140px;background:#fff;transform-origin:50% 0;backface-visibility:hidden}
-#battery{left:120px;top:1060px;width:240px;height:96px}
-#battery .body{position:absolute;left:0;top:0;width:222px;height:96px;border:7px solid #fff;border-radius:24px;box-sizing:border-box;padding:9px;background:rgba(0,0,0,.25)}
-#battery .cap{position:absolute;right:0;top:30px;width:16px;height:36px;background:#fff;border-radius:0 8px 8px 0}
-#battery .fill{width:100%;height:100%;border-radius:12px;background:#4cd964;transform-origin:0 50%;box-shadow:0 0 24px currentColor}
+#battery{right:80px;top:1335px;width:200px;height:80px;opacity:0;z-index:20}
+#battery .body{position:absolute;left:0;top:0;width:184px;height:80px;border:6px solid #fff;border-radius:20px;box-sizing:border-box;padding:8px;background:rgba(0,0,0,.3)}
+#battery .cap{position:absolute;right:0;top:25px;width:14px;height:30px;background:#fff;border-radius:0 8px 8px 0}
+#battery .fill{width:100%;height:100%;border-radius:10px;background:#4cd964;transform-origin:0 50%;box-shadow:0 0 24px currentColor}
 #lidTop,#lidBot{position:absolute;left:-100px;width:1280px;height:1100px;background:#03020a;z-index:25}
 #lidTop{top:-1100px;border-radius:0 0 50% 50% / 0 0 22% 22%}
 #lidBot{top:1920px;border-radius:50% 50% 0 0 / 22% 22% 0 0}
@@ -81,16 +74,14 @@ svg.full{overflow:visible}
 #msLabel .a{font-family:Archivo;font-size:130px;letter-spacing:6px}
 #msLabel .b{font-family:Caveat;font-weight:700;font-size:66px;color:var(--sun)}
 
-/* outro */
-#outro .t1,#outro .t2{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:104px;letter-spacing:-3px;line-height:1.02;text-shadow:0 8px 40px rgba(0,0,40,.35)}
+#outro .t1,#outro .t2{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:104px;letter-spacing:-3px;line-height:1.02;text-shadow:0 8px 40px rgba(0,0,40,.35);z-index:20}
 #outro .t1{top:360px}
 #outro .t2{top:1150px;color:var(--sun)}
 #outro span{display:inline-block;opacity:0}
-#outro .bed{left:475px;top:1390px;width:130px;height:130px;opacity:0}
-#outro .z{position:absolute;font-family:Archivo;font-size:60px;opacity:0}
+#outro .bed{left:475px;top:1390px;width:130px;height:130px;opacity:0;z-index:20}
+#outro .z{position:absolute;font-family:Archivo;font-size:60px;opacity:0;z-index:20}
 #outro .brand{left:50%;top:1830px;margin-left:-160px;width:320px;text-align:center;font-family:Archivo;font-size:28px;letter-spacing:6px;color:var(--ink);background:linear-gradient(180deg,#ffd75e,#ffb627);padding:12px 0;border-radius:999px;opacity:0;z-index:35}
 
-/* caption */
 #cap{position:absolute;left:60px;right:60px;top:1570px;height:210px;display:flex;align-items:center;justify-content:center;z-index:35}
 #cap .box{background:rgba(5,8,25,.72);border:2px solid rgba(255,255,255,.12);border-radius:38px;padding:24px 42px;text-align:center;font-weight:800;font-size:56px;line-height:1.2;max-width:960px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 #cap .w{color:rgba(255,255,255,.5)}
@@ -102,44 +93,32 @@ svg.full{overflow:visible}
 <div id="stage">
   <svg width="0" height="0" style="position:absolute">
     <defs>
-      <filter id="glow" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2080" height="2920"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <filter id="soft" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2080" height="2920"><feGaussianBlur stdDeviation="22"/></filter>
       <filter id="warp" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="3"/><feDisplacementMap id="disp" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
-      <radialGradient id="gSun" cx=".4" cy=".38"><stop offset="0" stop-color="#fffbe2"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient>
-      <radialGradient id="gSunGlow"><stop offset="0" stop-color="#ffd84d" stop-opacity=".75"/><stop offset=".4" stop-color="#ffb02e" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient>
-      <radialGradient id="gMol" cx=".35" cy=".32"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfe6ff"/><stop offset="1" stop-color="#6f9fe0"/></radialGradient>
-      <radialGradient id="gMolHero" cx=".35" cy=".32"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#bfe0ff"/><stop offset="1" stop-color="#3d7fe0"/></radialGradient>
-      <radialGradient id="gEarth" cx=".42" cy=".08" r=".7"><stop offset="0" stop-color="#5fe0a0"/><stop offset=".35" stop-color="#22b36f"/><stop offset="1" stop-color="#0c5a3c"/></radialGradient>
-      <radialGradient id="gAtmo" cx=".5" cy=".5" r=".5"><stop offset=".76" stop-color="#7fd0ff" stop-opacity="0"/><stop offset=".86" stop-color="#7fd0ff" stop-opacity=".35"/><stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/></radialGradient>
-      <radialGradient id="gIris" cx=".5" cy=".5"><stop offset="0" stop-color="#9fe0ff"/><stop offset=".55" stop-color="#2f8cff"/><stop offset="1" stop-color="#0b3b9e"/></radialGradient>
-      <radialGradient id="gSkin" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="#ffe2bf"/><stop offset=".7" stop-color="#ffc993"/><stop offset="1" stop-color="#e8a56c"/></radialGradient>
-      <radialGradient id="gLamp"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".7"/><stop offset="1" stop-color="#ff9f1c" stop-opacity="0"/></radialGradient>
-      <radialGradient id="gScreen"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".55"/><stop offset="1" stop-color="#3da5ff" stop-opacity="0"/></radialGradient>
-      <linearGradient id="gQ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffa51f"/></linearGradient>
-      <linearGradient id="gWinNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1040"/><stop offset="1" stop-color="#2b2f7a"/></linearGradient>
-      <linearGradient id="gWinDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8cff"/><stop offset="1" stop-color="#bfe6ff"/></linearGradient>
-      <linearGradient id="gHood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset="1" stop-color="#3f2bb0"/></linearGradient>
-      <linearGradient id="gDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5e45"/><stop offset="1" stop-color="#4a2f22"/></linearGradient>
-      <linearGradient id="gCurtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3fd6"/><stop offset=".5" stop-color="#7f63ff"/><stop offset="1" stop-color="#4a31c2"/></linearGradient>
-      <clipPath id="winClip"><rect x="616" y="376" width="348" height="388" rx="16"/></clipPath>
+      <filter id="soft" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2080" height="2920"><feGaussianBlur stdDeviation="22"/></filter>
     </defs>
   </svg>
 
-  <!-- LATAR -->
+  <!-- latar -->
   <div id="bgSpace" class="full"></div>
   <div id="bgDay" class="full"></div>
   <div id="bgNight" class="full"></div>
   <div id="bgOutro" class="full"><div class="top"></div><div class="bot"></div></div>
   <div id="blobs" class="full" style="overflow:hidden"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div></div>
   <svg id="stars" class="full" viewBox="0 0 1080 1920"></svg>
+  <svg id="outroBack" class="full" viewBox="0 0 1080 1920" style="opacity:0">
+    <rect x="-200" y="940" width="1480" height="40" fill="#ffe1a8" opacity=".5" filter="url(#soft)"/>
+    <g id="oClouds" fill="#fff" opacity=".85">
+      <rect x="80" y="700" width="260" height="44" rx="22"/><rect x="150" y="670" width="140" height="44" rx="22"/>
+      <rect x="640" y="820" width="220" height="40" rx="20"/><rect x="700" y="792" width="110" height="40" rx="20"/>
+    </g>
+    <g id="oStars" fill="#fff"></g>
+  </svg>
+
+  <!-- DUNIA 3D -->
+  <canvas id="gl" width="1080" height="1920"></canvas>
 
   <!-- HOOK -->
   <div id="hook" class="full">
-    <svg class="full" viewBox="0 0 1080 1920">
-      <circle cx="540" cy="660" r="330" fill="url(#gSunGlow)" id="qGlow" opacity="0"/>
-      <path id="qStroke" d="M425 560 C425 400 655 400 655 560 C655 660 540 670 540 770 L540 820" fill="none" stroke="url(#gQ)" stroke-width="86" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-      <circle id="qDot" cx="540" cy="955" r="52" fill="url(#gSun)"/>
-    </svg>
     <div class="abs chip">SAINS 1 MENIT</div>
     <div class="abs timer">
       <svg viewBox="0 0 170 170" width="170" height="170">
@@ -152,64 +131,13 @@ svg.full{overflow:visible}
     <div class="abs card c2"><div class="icon" data-icon="moon"></div><div>Tidak tidur 3 hari?</div></div>
   </div>
 
-  <!-- ADEGAN 1 : LANGIT (dunia di dalam kamera) -->
+  <!-- ADEGAN 1 (UI) -->
   <div id="s1" class="full">
-    <div id="cam1" class="full cam">
-      <svg class="full" viewBox="0 0 1080 1920">
-        <!-- planet + atmosfer -->
-        <g id="earth">
-          <circle cx="540" cy="2400" r="1500" fill="url(#gAtmo)"/>
-          <circle cx="540" cy="2400" r="1350" fill="#8fd6ff" opacity=".10"/>
-          <circle cx="540" cy="2400" r="1220" fill="#8fd6ff" opacity=".10"/>
-          <circle cx="540" cy="2400" r="1110" fill="none" stroke="#a8e2ff" stroke-width="30" opacity=".5" filter="url(#soft)"/>
-          <circle cx="540" cy="2400" r="1080" fill="url(#gEarth)"/>
-          <path d="M120 1420 q80 -60 190 -30 q60 20 120 -10 q40 -20 70 10 q-30 60 -140 70 q-140 10 -240 -40z" fill="#0f7a4c" opacity=".55"/>
-          <path d="M640 1360 q90 -40 200 -10 q70 20 110 70 q-90 30 -190 10 q-90 -20 -120 -70z" fill="#0f7a4c" opacity=".5"/>
-          <g id="clouds" fill="#fff" opacity=".8">
-            <rect x="180" y="1300" width="220" height="34" rx="17"/><rect x="250" y="1276" width="120" height="34" rx="17"/>
-            <rect x="700" y="1318" width="200" height="30" rx="15"/><rect x="760" y="1296" width="100" height="30" rx="15"/>
-          </g>
-        </g>
-        <!-- matahari -->
-        <g id="sun1">
-          <circle cx="180" cy="640" r="300" fill="url(#gSunGlow)"/>
-          <g id="sunRays"></g>
-          <circle cx="180" cy="640" r="88" fill="url(#gSun)"/>
-          <circle cx="152" cy="610" r="22" fill="#fff" opacity=".55"/>
-        </g>
-        <g filter="url(#glow)">
-          <line id="beam" x1="270" y1="640" x2="560" y2="640" stroke="#fff" stroke-width="22" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-          <g id="spectrum"></g>
-        </g>
-        <g id="photons"></g>
-        <g id="mols"></g>
-        <g filter="url(#glow)">
-          <line id="hitBeam" x1="90" y1="735" x2="540" y2="1100" stroke="#fff" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-          <g id="rays"></g>
-          <line id="redRay" x1="560" y1="1116" x2="900" y2="1392" stroke="#ff5a4e" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        </g>
-        <g id="sparks"></g>
-        <g id="hero">
-          <circle id="heroRing" cx="540" cy="1100" r="60" fill="none" stroke="#fff" stroke-width="4" opacity="0"/>
-          <circle cx="525" cy="1100" r="20" fill="url(#gMolHero)"/>
-          <circle cx="555" cy="1100" r="20" fill="url(#gMolHero)"/>
-        </g>
-        <!-- mata -->
-        <g id="eyeRays"></g>
-        <g id="eye">
-          <path d="M400 1230 Q540 1110 680 1230 Q540 1350 400 1230 Z" fill="#fff" stroke="#0d1b2a" stroke-width="10" stroke-linejoin="round"/>
-          <circle cx="540" cy="1230" r="54" fill="url(#gIris)"/>
-          <circle id="pupil" cx="540" cy="1230" r="25" fill="#03020a"/>
-          <circle cx="556" cy="1212" r="11" fill="#fff"/>
-          <path d="M430 1196 l-24 -26 M478 1166 l-12 -32 M540 1156 v-34 M602 1166 l12 -32 M650 1196 l24 -26" stroke="#0d1b2a" stroke-width="9" stroke-linecap="round"/>
-        </g>
-      </svg>
-      <div class="note" id="nWhite" style="left:250px;top:530px">cahaya putih</div>
-      <div class="note" id="nRainbow" style="left:600px;top:815px">= semua warna!</div>
-      <div class="note" id="nMol" style="left:600px;top:1010px;font-size:46px">molekul udara</div>
-    </div>
-    <div class="pill" id="pBlue" style="left:80px;top:1440px;background:linear-gradient(135deg,#3da5ff,#1f5fe0);z-index:21">biru → ke segala arah</div>
-    <div class="pill" id="pRed" style="right:80px;top:1440px;background:linear-gradient(135deg,#ff7a6e,#e0372c);z-index:21">merah → lurus</div>
+    <div class="note" id="nWhite">cahaya putih</div>
+    <div class="note" id="nRainbow">= semua warna!</div>
+    <div class="note" id="nMol" style="font-size:52px">molekul udara</div>
+    <div class="pill" id="pBlue" style="left:80px;top:1440px;background:linear-gradient(135deg,#3da5ff,#1f5fe0)">biru → ke segala arah</div>
+    <div class="pill" id="pRed" style="right:80px;top:1440px;background:linear-gradient(135deg,#ff7a6e,#e0372c)">merah → lurus</div>
     <div id="waveCard" class="card2">
       <div class="lab" style="top:34px;color:#1f6fe0">Biru · gelombang pendek</div>
       <div class="lab" style="top:208px;color:#e0473d">Merah · gelombang panjang</div>
@@ -223,119 +151,34 @@ svg.full{overflow:visible}
       <div class="f">yang terhambur ∝ 1 / λ⁴</div>
       <div class="bars">
         <div class="bar" id="barB" style="height:100%;background:linear-gradient(180deg,#5cb6ff,#1f5fe0)"><b style="color:#1f5fe0">± 6×</b><i>biru</i></div>
-        <div class="bar" id="barR" style="height:17%;background:linear-gradient(180deg,#ff8a7e,#e0372c)"><b style="color:#e0372c">1×</b><i style="bottom:auto;top:-110px;color:#e0372c;font-size:30px"></i></div>
+        <div class="bar" id="barR" style="height:17%;background:linear-gradient(180deg,#ff8a7e,#e0372c)"><b style="color:#e0372c">1×</b></div>
       </div>
     </div>
     <div class="hdr" id="h1"><span>Kenapa</span> <span>langit</span> <span><em>biru?</em></span></div>
   </div>
 
-  <!-- ADEGAN 2 : KAMAR BEGADANG -->
+  <!-- ADEGAN 2 (UI) -->
   <div id="s2" class="full">
-    <div id="cam2" class="full cam">
-      <svg class="full" viewBox="0 0 1080 1920">
-        <!-- dinding & lantai -->
-        <g id="wallDots" fill="#fff" opacity=".05"></g>
-        <rect x="-400" y="1500" width="1880" height="900" fill="#0c0927"/>
-        <!-- jendela -->
-        <g id="window" transform="translate(0 90)">
-          <rect x="600" y="360" width="380" height="420" rx="26" fill="#2c2878"/>
-          <g clip-path="url(#winClip)">
-            <rect x="616" y="376" width="348" height="388" fill="url(#gWinNight)"/>
-            <g id="winStars" fill="#fff"></g>
-            <g id="winMoon"><circle cx="880" cy="470" r="46" fill="#fff3cf"/><circle cx="900" cy="456" r="40" fill="#141a52"/></g>
-            <rect id="winDay" x="616" y="376" width="348" height="388" fill="url(#gWinDay)" opacity="0"/>
-            <circle id="winSun" cx="640" cy="800" r="40" fill="url(#gSun)" opacity="0"/>
-          </g>
-          <rect x="783" y="376" width="14" height="388" fill="#2c2878"/>
-          <rect x="616" y="563" width="348" height="14" fill="#2c2878"/>
-          <path d="M560 340 h80 q-20 220 10 470 h-90z" fill="url(#gCurtain)"/>
-          <path d="M1020 340 h-80 q20 220 -10 470 h90z" fill="url(#gCurtain)"/>
-          <rect x="540" y="326" width="500" height="20" rx="10" fill="#c9b8ff"/>
-        </g>
-        <!-- jam dinding -->
-        <g id="clock">
-          <circle cx="240" cy="590" r="116" fill="#2c2878"/>
-          <circle cx="240" cy="590" r="100" fill="#f7f4ff"/>
-          <g id="ticks" stroke="#0d1b2a" stroke-width="7" stroke-linecap="round"></g>
-          <line id="hHand" x1="240" y1="590" x2="240" y2="540" stroke="#0d1b2a" stroke-width="12" stroke-linecap="round"/>
-          <line id="mHand" x1="240" y1="590" x2="240" y2="510" stroke="#ff5a4e" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="240" cy="590" r="10" fill="#0d1b2a"/>
-        </g>
-        <!-- cahaya lampu & layar -->
-        <circle cx="200" cy="1250" r="420" fill="url(#gLamp)" id="lampGlow"/>
-        <!-- tokoh -->
-        <g id="person">
-          <path d="M300 1420 Q300 1210 540 1196 Q780 1210 780 1420 Z" fill="url(#gHood)"/>
-          <path d="M470 1206 q70 40 140 0 l-10 40 q-60 30 -120 0z" fill="#5a40e0"/>
-          <rect x="505" y="1150" width="70" height="70" rx="20" fill="#e8a56c"/>
-          <g id="head">
-            <circle cx="366" cy="1030" r="30" fill="#f2b880"/><circle cx="714" cy="1030" r="30" fill="#f2b880"/>
-            <circle cx="540" cy="1020" r="172" fill="url(#gSkin)"/>
-            <path id="hair" d="M368 1000 Q360 830 540 826 Q720 830 712 1000 Q690 930 620 920 Q560 960 470 930 Q400 940 368 1000 Z" fill="#2b1d3a"/>
-            <g id="eyeL"><ellipse cx="478" cy="1030" rx="34" ry="38" fill="#fff"/><circle cx="480" cy="1038" r="16" fill="#0d1b2a"/><circle cx="486" cy="1031" r="5" fill="#fff"/></g>
-            <g id="eyeR"><ellipse cx="602" cy="1030" rx="34" ry="38" fill="#fff"/><circle cx="604" cy="1038" r="16" fill="#0d1b2a"/><circle cx="610" cy="1031" r="5" fill="#fff"/></g>
-            <rect id="lidL" x="440" y="988" width="76" height="84" fill="#eeb07a"/>
-            <rect id="lidR" x="564" y="988" width="76" height="84" fill="#eeb07a"/>
-            <path id="bags" d="M448 1084 q30 20 60 0 M572 1084 q30 20 60 0" stroke="#8a5cc8" stroke-width="9" fill="none" stroke-linecap="round" opacity="0"/>
-            <path id="browL" d="M440 975 L515 984" stroke="#2b1d3a" stroke-width="13" stroke-linecap="round"/>
-            <path id="browR" d="M565 984 L640 975" stroke="#2b1d3a" stroke-width="13" stroke-linecap="round"/>
-            <path id="mouthN" d="M500 1120 q40 20 80 0" stroke="#7a3b2a" stroke-width="11" fill="none" stroke-linecap="round"/>
-            <path id="mouthF" d="M495 1134 q45 -30 90 0" stroke="#7a3b2a" stroke-width="11" fill="none" stroke-linecap="round" opacity="0"/>
-            <circle cx="445" cy="1100" r="22" fill="#ff8a8a" opacity=".35"/><circle cx="635" cy="1100" r="22" fill="#ff8a8a" opacity=".35"/>
-            <g id="anger" opacity="0" stroke="#ff5a4e" stroke-width="12" stroke-linecap="round"><path d="M700 860 l40 -40 M728 900 l58 -18 M672 834 l18 -54"/></g>
-          </g>
-          <circle cx="540" cy="1130" r="260" fill="url(#gScreen)" id="screenGlow"/>
-        </g>
-        <!-- meja -->
-        <rect x="80" y="1380" width="920" height="40" rx="12" fill="url(#gDesk)"/>
-        <rect x="110" y="1420" width="860" height="200" fill="#2a1b17"/>
-        <path d="M395 1380 L425 1230 Q430 1218 444 1218 L636 1218 Q650 1218 655 1230 L685 1380 Z" fill="#cfd8ea"/>
-        <circle cx="540" cy="1300" r="14" fill="#aab6cf"/>
-        <!-- lampu meja -->
-        <path d="M140 1380 h120 l-20 -20 h-80z M195 1360 l20 -170" stroke="#e7e2ff" stroke-width="14" fill="#e7e2ff" stroke-linecap="round"/>
-        <path d="M150 1230 L230 1160 L290 1240 Z" fill="#ffd45e"/>
-        <!-- cangkir -->
-        <g id="mug"><rect x="790" y="1300" width="80" height="84" rx="14" fill="#ff7a6e"/><path d="M870 1320 q36 0 36 26 q0 26 -36 26" stroke="#ff7a6e" stroke-width="12" fill="none"/></g>
-        <g id="steam" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".5">
-          <path d="M812 1280 q-14 -24 0 -48 q14 -24 0 -48"/><path d="M846 1286 q-14 -24 0 -48 q14 -24 0 -48"/>
-        </g>
-        <g id="blobsH"></g>
-        <g id="zzz" font-family="Archivo" fill="#fff" opacity="0"><text x="740" y="900" font-size="68">Z</text><text x="800" y="836" font-size="52">z</text><text x="846" y="784" font-size="38">z</text></g>
-      </svg>
-      <div id="cal" class="abs"><div class="top">HARI</div><div class="pg" id="pg0">?</div><div class="pg" id="pg1">1</div><div class="pg" id="pg2">2</div><div class="pg" id="pg3">3</div></div>
-      <div id="battery" class="abs"><div class="body"><div class="fill"></div></div><div class="cap"></div></div>
-    </div>
-    <div class="pill" id="c1a" style="left:80px;top:1450px;background:#fff;color:#0d1b2a;z-index:21"><span class="icon" data-icon="brain"></span>Fokus ↓</div>
-    <div class="pill" id="c1b" style="right:80px;top:1450px;background:linear-gradient(135deg,#ff7a6e,#e0372c);z-index:21"><span class="icon" data-icon="frown"></span>Emosi meledak</div>
-    <div class="pill" id="c2a" style="left:80px;top:1450px;background:linear-gradient(135deg,#b08cff,#6a3df0);z-index:21"><span class="icon" data-icon="eye-closed"></span>Tidur mikro: beberapa detik</div>
-    <div class="pill" id="c3a" style="left:60px;top:1450px;background:linear-gradient(135deg,#ffd75e,#ffb627);color:#0d1b2a;z-index:21;font-size:34px"><span class="icon" data-icon="sparkles"></span>Halusinasi</div>
-    <div class="pill" id="c3b" style="left:408px;top:1450px;background:#fff;color:#0d1b2a;z-index:21;font-size:34px"><span class="icon" data-icon="cloud-fog"></span>Sulit mikir</div>
-    <div class="pill" id="c3c" style="left:752px;top:1450px;background:linear-gradient(135deg,#ff7a6e,#e0372c);z-index:21;font-size:34px"><span class="icon" data-icon="shield-off"></span>Imun ↓</div>
+    <div id="battery" class="abs"><div class="body"><div class="fill"></div></div><div class="cap"></div></div>
+    <div class="pill" id="c1a" style="left:80px;top:1450px;background:#fff;color:#0d1b2a"><span class="icon" data-icon="brain"></span>Fokus ↓</div>
+    <div class="pill" id="c1b" style="right:80px;top:1450px;background:linear-gradient(135deg,#ff7a6e,#e0372c)"><span class="icon" data-icon="frown"></span>Emosi meledak</div>
+    <div class="pill" id="c2a" style="left:80px;top:1450px;background:linear-gradient(135deg,#b08cff,#6a3df0)"><span class="icon" data-icon="eye-closed"></span>Tidur mikro: beberapa detik</div>
+    <div class="pill" id="c3a" style="left:60px;top:1450px;background:linear-gradient(135deg,#ffd75e,#ffb627);color:#0d1b2a;font-size:34px"><span class="icon" data-icon="sparkles"></span>Halusinasi</div>
+    <div class="pill" id="c3b" style="left:408px;top:1450px;background:#fff;color:#0d1b2a;font-size:34px"><span class="icon" data-icon="cloud-fog"></span>Sulit mikir</div>
+    <div class="pill" id="c3c" style="left:752px;top:1450px;background:linear-gradient(135deg,#ff7a6e,#e0372c);font-size:34px"><span class="icon" data-icon="shield-off"></span>Imun ↓</div>
     <div class="hdr" id="h2"><span>Tidak</span> <span>tidur</span> <span><em>3 hari?</em></span></div>
   </div>
   <div id="iris" class="full"></div>
   <div id="lidTop"></div><div id="lidBot"></div>
   <div id="msLabel" class="abs"><div class="a">ZZZ…</div><div class="b">otak “mati lampu” sejenak</div></div>
 
-  <!-- OUTRO -->
-  <div id="outro" class="full" style="opacity:0">
-    <div id="cam3" class="full cam">
-      <svg class="full" viewBox="0 0 1080 1920">
-        <rect x="-200" y="940" width="1480" height="40" fill="#ffe1a8" opacity=".5" filter="url(#soft)"/>
-        <g id="oClouds" fill="#fff" opacity=".85">
-          <rect x="80" y="700" width="260" height="44" rx="22"/><rect x="150" y="670" width="140" height="44" rx="22"/>
-          <rect x="640" y="820" width="220" height="40" rx="20"/><rect x="700" y="792" width="110" height="40" rx="20"/>
-        </g>
-        <g id="oStars" fill="#fff"></g>
-        <g id="oSun"><circle cx="860" cy="620" r="230" fill="url(#gSunGlow)"/><circle cx="860" cy="620" r="86" fill="url(#gSun)"/></g>
-        <g id="oMoon"><circle cx="170" cy="1050" r="120" fill="#fff3cf" opacity=".12"/><circle cx="170" cy="1050" r="50" fill="#fff3cf"/><circle cx="192" cy="1034" r="45" fill="#2a1f6b"/></g>
-      </svg>
-      <div class="t1"><span>Nikmati</span> <span>langit</span><br><span>birunya…</span></div>
-      <div class="t2"><span>tapi</span> <span>jangan</span><br><span>lupa</span> <span>tidur!</span></div>
-      <div class="abs bed icon" data-icon="bed-double"></div>
-      <div class="z" id="oz1" style="left:640px;top:1400px">Z</div>
-      <div class="z" id="oz2" style="left:700px;top:1350px;font-size:44px">z</div>
-    </div>
+  <!-- OUTRO (UI) -->
+  <div id="outro" class="full">
+    <div class="t1"><span>Nikmati</span> <span>langit</span><br><span>birunya…</span></div>
+    <div class="t2"><span>tapi</span> <span>jangan</span><br><span>lupa</span> <span>tidur!</span></div>
+    <div class="abs bed icon" data-icon="bed-double"></div>
+    <div class="z" id="oz1" style="left:640px;top:1400px">Z</div>
+    <div class="z" id="oz2" style="left:700px;top:1350px;font-size:44px">z</div>
     <div class="abs brand">SAINS 1 MENIT</div>
   </div>
 
@@ -347,6 +190,7 @@ svg.full{overflow:visible}
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/CustomEase.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script src="words.js"></script>
 <script src="timeline.js"></script>
 </body>
