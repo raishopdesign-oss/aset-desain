@@ -54,7 +54,7 @@ if (stillArg > 0) {
   const audio = buildAudio();
   const silent = path.join(HERE, ".frames.mp4");
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
-    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", silent], { stdio: ["pipe", "inherit", "inherit"] });
+    "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p", silent], { stdio: ["pipe", "inherit", "inherit"] });
   const N = FPS * DUR;
   for (let f = 0; f < N; f++) {
     await page.evaluate(v => window.seek(v), f / FPS);
