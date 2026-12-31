@@ -512,7 +512,7 @@ appliers.push(() => {
 });
 
 /* ================= caption karaoke ================= */
-const W = WORDS.map(([w, s, e]) => ({ w, s: V(s), e: V(e) }));
+const W = WORDS.map(([w, s, e]) => (window.WORDS_VIDEO_TIME ? { w, s, e } : { w, s: V(s), e: V(e) }));
 const phrases = []; let cur = [];
 W.forEach(w => { cur.push(w); if (/[.,!?:]$/.test(w.w) || cur.map(x => x.w).join(" ").length >= 26) { phrases.push(cur); cur = []; } });
 if (cur.length) phrases.push(cur);

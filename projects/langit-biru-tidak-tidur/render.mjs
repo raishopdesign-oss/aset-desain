@@ -13,8 +13,9 @@ const ROOT = path.resolve(HERE, "../..");
 const FPS = 30, DUR = 60;
 const OUT = path.join(ROOT, "assets/videos/langit-biru-tidak-tidur-60s.mp4");
 
-// Potongan VO mentah -> posisi di video (detik). Sama dengan off() di timeline.js.
-const SEGMENTS = [[0, 4.6, 0.6], [4.6, 29.7, 1.4], [29.7, 50.1, 2.4], [50.1, 54.4, 3.2]];
+// Potongan VO mentah per frasa [awal, akhir, geser] -> diletakkan di video agar tiap frasa jatuh tepat
+// pada animasinya. Dibuat dari timestamp kata ElevenLabs (lihat vo-segments.json).
+const SEGMENTS = JSON.parse(fs.readFileSync(path.join(HERE, "vo-segments.json"), "utf8"));
 
 function buildAudio() {
   const out = path.join(HERE, "audio-final.mp3");

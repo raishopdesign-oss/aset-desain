@@ -1,7 +1,7 @@
 # Naskah & VO — "Kenapa langit biru?" + "Tidak tidur 3 hari?" (60 detik, 9:16)
 
 Visual: dunia 3D Three.js (r149) digerakkan satu timeline GSAP, overlay UI HTML.
-VO: ElevenLabs, suara **Jefri – Suara Penjelasan Lembut** (model eleven_v4).
+VO: ElevenLabs, suara **Rianabuibrahim** (voice_id KuBgBE9An5Sli4iQkCeQ, model eleven_v4), 50,4 dtk mentah, ditata per frasa lewat `vo-segments.json`.
 File: `assets/audio/vo-langit-biru-tidak-tidur-60s.mp3` (sudah diberi jeda antarbagian, 60 detik).
 
 | Waktu | Visual | VO |
